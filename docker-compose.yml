@@ -1,0 +1,34 @@
+services:
+  train:
+    build: .
+    command: python train.py
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data
+
+  evaluate:
+    build: .
+    command: python evaluate.py
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data
+
+  predict:
+    build: .
+    command: python predict.py
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data
+
+  monitor:
+    build: .
+    command: python monitor.py
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data
+
+  pipeline:
+    build: .
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data
