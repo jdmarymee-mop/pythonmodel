@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project_input_schema.json",
+  "title": "Project Specification Input",
+  "description": "Schema for defining a Python ML demo project specification",
+  "type": "object",
+  "required": ["title", "description", "instructions"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short title of the project",
+      "example": "Python demo project - a simple regressor for determining property values based on zip code, square footage and year built"
+    },
+    "description": {
+      "type": "string",
+      "description": "High-level description of the model and its purpose"
+    },
+    "instructions": {
+      "type": "array",
+      "description": "Ordered list of deliverable requirements",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "examples": [
+        "create the basic model using python. The final version will run in a local container",
+        "Find or contrive the training data and put it in a file named training.csv",
+        "Find or contrive test data and put it in a file named test.csv",
+        "Create a set of demo data and put it in a file named demo.csv",
+        "Create steps for how to build and run (train, test, run) standalone and in a container",
+        "Create or use a monitor that can monitor and show drift with metrics",
+        "Create a readme.md",
+        "Create a session.md file documenting what was created and done"
+      ]
+    },
+    "runtime": {
+      "type": "string",
+      "description": "Target execution environment",
+      "enum": ["local", "container", "cloud"],
+      "default": "container"
+    }
+  },
+  "additionalProperties": false
+}

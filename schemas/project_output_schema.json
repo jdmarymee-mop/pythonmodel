@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project_output_schema.json",
+  "title": "Project Deliverables Output",
+  "description": "Schema for the artifacts a completed project specification should produce",
+  "type": "object",
+  "required": ["data_files", "scripts", "container_files", "documentation"],
+  "properties": {
+    "data_files": {
+      "type": "object",
+      "description": "CSV data files produced by the project",
+      "required": ["training", "test", "demo"],
+      "properties": {
+        "training": {
+          "$ref": "#/$defs/data_file",
+          "description": "Labelled samples used to fit the model"
+        },
+        "test": {
+          "$ref": "#/$defs/data_file",
+          "description": "Labelled held-out samples for evaluation"
+        },
+        "demo": {
+          "$ref": "#/$defs/data_file",
+          "description": "Unlabelled samples for inference demonstration"
+        }
+      },
+      "additionalProperties": false
+    },
+    "scripts": {
+      "type": "object",
+      "description": "Python scripts implementing the ML pipeline",
+      "required": ["generate_data", "model", "train", "evaluate", "predict", "monitor"],
+      "properties": {
+        "generate_data": { "$ref": "#/$defs/script", "description": "Re-generates all CSV data files" },
+        "model": { "$ref": "#/$defs/script", "description": "Pipeline definition and save/load helpers" },
+        "train": { "$ref": "#/$defs/script", "description": "Fits pipeline on training data and serialises model artifact" },
+        "evaluate": { "$ref": "#/$defs/script", "description": "Loads model and reports evaluation metrics on test data" },
+        "predict": { "$ref": "#/$defs/script", "description": "Loads model and runs inference on demo data" },
+        "monitor": { "$ref": "#/$defs/script", "description": "Feature drift and prediction drift reporting" }
+      },
+      "additionalProperties": false
+    },
+    "container_files": {
+      "type": "object",
+      "description": "Docker container configuration files",
+      "required": ["dockerfile", "docker_compose", "requirements"],
+      "properties": {
+        "dockerfile": { "$ref": "#/$defs/artifact", "description": "Image definition for the pipeline" },
+        "docker_compose": { "$ref": "#/$defs/artifact", "description": "Service definitions for each pipeline stage" },
+        "requirements": { "$ref": "#/$defs/artifact", "description": "Python package dependencies" }
+      },
+      "additionalProperties": false
+    },
+    "documentation": {
+      "type": "object",
+      "description": "Markdown documentation files",
+      "required": ["readme", "session"],
+      "properties": {
+        "readme": { "$ref": "#/$defs/artifact", "description": "Build and run instructions" },
+        "session": { "$ref": "#/$defs/artifact", "description": "Record of what was created and done" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "data_file": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string" },
+        "row_count": { "type": "integer", "minimum": 1 },
+        "has_label": { "type": "boolean", "description": "Whether the file includes a target/price column" }
+      }
+    },
+    "script": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    }
+  }
+}

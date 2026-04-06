@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "session_input_schema.json",
+  "title": "Session Documentation Input",
+  "description": "Schema for documenting the artifacts and decisions made during a project session",
+  "type": "object",
+  "required": ["date", "data", "scripts", "container_files", "design_decisions"],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO-8601 date the session was run"
+    },
+    "data": {
+      "type": "array",
+      "description": "Data files created or used during the session",
+      "items": {
+        "type": "object",
+        "required": ["file", "rows", "notes"],
+        "properties": {
+          "file": { "type": "string", "description": "Relative path to the file" },
+          "rows": { "type": "integer", "minimum": 0 },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "scripts": {
+      "type": "array",
+      "description": "Python scripts created or modified during the session",
+      "items": {
+        "type": "object",
+        "required": ["script", "purpose"],
+        "properties": {
+          "script": { "type": "string", "description": "Script filename" },
+          "purpose": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "container_files": {
+      "type": "array",
+      "description": "Container/infrastructure files created during the session",
+      "items": {
+        "type": "object",
+        "required": ["file", "purpose"],
+        "properties": {
+          "file": { "type": "string" },
+          "purpose": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "design_decisions": {
+      "type": "array",
+      "description": "Key architectural and implementation choices made during the session",
+      "items": {
+        "type": "object",
+        "required": ["decision", "rationale"],
+        "properties": {
+          "decision": { "type": "string", "description": "What was decided" },
+          "rationale": { "type": "string", "description": "Why it was chosen" }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false
+}
